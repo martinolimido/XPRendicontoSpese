@@ -1,0 +1,63 @@
+<!DOCTYPE >
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <wo:ERXStyleSheet filename="css/main.css" />
+    <title>Rendiconto spese</title>
+    <wo:if condition="$hasAmministratore">
+      <script>
+          var XPRS = {};
+          XPRS.rigaAutocomplete = '<wo:actionURL directActionName="rigaAutocomplete" />';
+          XPRS.dateOccupate = <wo:str value="$theJSONDates" escapeHTML="$false" />;
+      </script>
+    </wo:if>
+  </head>
+  <body>
+    <wo:not condition="$hasAmministratore">
+      <div class="container-fluid">
+        <wo:form directActionName="login" class="my-5 mx-auto w-25" style="min-width:280px">
+          <div class="form-group">
+            <label class="sr-only">Email</label>
+            <input name="email" type="email" class="form-control" placeholder="Email" />
+          </div>
+          <div class="form-group">
+            <label class="sr-only">Password</label>
+            <input name="password" type="password" class="form-control" placeholder="Password" />
+          </div>
+          <div class="mb-3">
+            <button type="submit" class="btn btn-primary btn-block">Accedi</button>
+          </div>
+        </wo:form>
+      </div>
+    </wo:not>
+    <wo:if condition="$hasAmministratore">
+      <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <wo:link directActionName="default" actionClass="Nav" class="navbar-brand">Rendiconto</wo:link>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item active">
+              <wo:link actionClass="Nav" ?year="$theYear" directActionName="default" class="nav-link"><span class="fas fa-home"></span>
+                Home 
+                <span class="sr-only">(current)</span></wo:link>
+            </li>
+            <li class="nav-item">
+              <wo:link actionClass="Nav" directActionName="orariLavoro" class="nav-link"><span class="fas fa-clock"></span>
+                Ore dipendenti </wo:link>
+            </li>
+            <li class="nav-item">
+              <wo:link directActionName="logout" class="nav-link"><span class="fas fa-sign-out-alt"></span>
+                Esci </wo:link>
+            </li>
+          </ul>
+        </div>
+      </nav>
+      <wo:componentContent />
+      <wo:ERXJavaScript filename="js/lib-min.js" />
+      <wo:ERXJavaScript filename="js/main-min.js" />
+    </wo:if>
+  </body>
+</html>

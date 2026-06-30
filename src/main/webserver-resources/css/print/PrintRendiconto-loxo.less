@@ -1,0 +1,78 @@
+@import "_print-table.less";
+@import "_print-commons.less";
+
+@page { 
+	size: A4 landscape;
+	margin: 5cm .5cm 5cm .5cm;
+	@top { content: flow(header); }
+	@bottom {content: flow(footer); }
+}
+body{
+	font-size: 10pt;
+	margin:0;
+	padding: 0;
+	font-family: sans-serif;
+}
+
+#header,#footer{
+	width:100%;
+	position: relative;
+	margin:0;
+	padding: 0;
+	*{ 
+		margin:0;
+		padding: 0;
+	}
+
+	> section{
+		position: absolute;
+		left:0;
+		right: 0;
+	}
+}
+#timbro-firma{
+	margin:0 auto;
+	width: 5.53cm;
+	height: 2.72cm;
+	background-image: url(../../img/timbro-firma.png);
+	background-size: 100% auto;
+	background-repeat: no-repeat;
+}
+
+#firma{
+	margin:0 auto;
+	width: 4.8cm;
+	height: 1.7cm;
+	background-image: url(../../img/firma.png);
+	background-size: 100% auto;
+	background-repeat: no-repeat;
+}
+
+.content{
+	p{
+		margin:0;
+	}
+}
+#header{
+	flow: static(header);
+	> section{
+		top: .5cm;
+	}
+}
+#footer{
+	flow: static(footer);
+	> section{
+		bottom: .5cm;
+	}
+}
+.box{
+	padding: 2mm;
+	border: .5pt solid #666;
+}
+
+#header{
+	height: 5cm;
+}
+#footer{
+	height: 5cm;
+}

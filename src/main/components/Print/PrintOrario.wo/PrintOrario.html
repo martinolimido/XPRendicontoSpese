@@ -1,0 +1,42 @@
+<wo:PrintWrapper id="rendiconto" cssFilename="css/print/PrintOrario.css">
+  <div id="header">
+    <div class="form-group">
+      <p> <wo:str value="$selectedRecord.theLavoratore" /></p>
+      <p>Dal 
+        <wo:str value="$selectedRecord.dataDa|standardFormat" />
+        al 
+        <wo:str value="$selectedRecord.dataA|standardFormat" />
+      </p>
+    </div>
+  </div>
+  <div class="content">
+    <table class="table-sm table table-striped">
+      <thead>
+        <th class="text-right" width="18">Giorno</th>
+        <th class="text-center" width="40">Ore</th>
+        <th class="text-center" width="40">Ferie</th>
+        <th class="text-center" width="40">Permessi</th>
+      </thead>
+      <tbody>
+        <wo:repeat list="$theGiornateLavorative" item="$currentGiornata">
+          <tr>
+            <td class="text-right">
+              <wo:str value="$currentGiornata.dataGiorno|formatted('EEE')"  />
+              <wo:str value="$currentGiornata.dataGiorno|formatted('dd')"  />
+              <wo:str value="$currentGiornata.dataGiorno|formatted('MMM')"  />
+            </td>
+            <td class="text-center">
+              <wo:if condition="$currentGiornata.theOreLavorate"><wo:str value="$currentGiornata.theOreLavorate" formatter="$application.oneDecimal" /></wo:if>
+            </td>
+            <td class="text-center">
+              <wo:if condition="$currentGiornata.theOreFerie"><wo:str value="$currentGiornata.theOreFerie" formatter="$application.oneDecimal" /></wo:if>
+            </td>
+            <td class="text-center">
+              <wo:if condition="$currentGiornata.theOrePermessi"><wo:str value="$currentGiornata.theOrePermessi" formatter="$application.oneDecimal" /></wo:if>
+            </td>
+          </tr>
+        </wo:repeat>
+      </tbody>
+    </table>
+  </div>
+</wo:PrintWrapper>

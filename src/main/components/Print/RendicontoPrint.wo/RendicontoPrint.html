@@ -1,0 +1,154 @@
+<wo:PrintWrapper id="rendiconto" cssFilename="$css">
+  <div id="header">
+    <section class="content">
+      <h2 class="text-center" style="margin-bottom:1cm; margin-top:.5cm;">Rimborso chilometrico 
+        <wo:str value="$selectedRecord.theAmministratoreInitials" />/<wo:str value="$selectedRecord.theNumero" valueWhenEmpty="n.d." />/<wo:str value="$selectedRecord.dataPresentazione|yyyy" />
+      </h2>
+      <table cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tbody>
+          <tr>
+            <td width="50%" valign="top">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="top">
+                    <strong>Amministratore</strong>
+                  </td>
+                  <td valign="top">
+                    <wo:str value="$selectedRecord.theAmministratore.theNome" />
+                    <wo:str value="$selectedRecord.theAmministratore.theCognome" />
+                  </td>
+                </tr>
+                <tr>
+                  <td valign="top">
+                    <strong>Periodo</strong>
+                  </td>
+                  <td valign="top">dal 
+                    <wo:str value="$selectedRecord.dataInizio|standardFormat" />
+                    al 
+                    <wo:str value="$selectedRecord.dataFine|standardFormat" />
+                  </td>
+                </tr>
+              </table>
+            </td>
+            <td width="50%" valign="top">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="top">
+                    <p class="text-right">
+                      <strong>Data</strong>
+                      <br />
+                      <wo:str value="$selectedRecord.dataPresentazione|standardFormat" />
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+  <div id="footer">
+    <section class="content">
+      <table cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tbody>
+          <tr>
+            <td width="33%" valign="top">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="top">
+                    <strong>Auto propria</strong>
+                  </td>
+                  <td valign="top"> <wo:str value="$selectedRecord.theAutomezzo.theAutomezzo" /> </td>
+                </tr>
+                <tr>
+                  <td valign="top">
+                    <strong>Costo chilometrico</strong>
+                  </td>
+                  <td valign="top">&euro; <wo:str value="$selectedRecord.theAutomezzo.theCostoKM" formatter="$application.twoDecimals" /> </td>
+                </tr>
+              </table>
+            </td>
+            <td width="33%" valign="top">
+              <p style="text-align:center;">
+                <wo:str value="$selectedRecord.dataPresentazione|standardFormat" />
+                <br />
+                <strong>
+                  <wo:str value="$selectedRecord.theAmministratore.theNome" />
+                  <wo:str value="$selectedRecord.theAmministratore.theCognome" />
+                </strong>
+                <wo:if condition="$selectedRecord.theAmministratore.flagFirma">
+                  <div id="firma">&nbsp;</div></wo:if>
+              </p>
+            </td>
+            <td width="33%" valign="top">
+              <div id="timbro-firma">&nbsp;</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="padding-top:.8cm" class="page-number"></div>
+    </section>
+  </div>
+  <div class="content">
+    <wo:if condition="$theRigheOrdinate.@count">
+      <table class="table table-striped table-sm">
+        <thead>
+          <tr>
+            <th scope="col"> Data </th>
+            <th scope="col"> Luogo </th>
+            <th scope="col"> Cliente </th>
+            <th class="text-right" scope="col"> km </th>
+            <th class="text-right" scope="col"> pedaggi </th>
+            <th class="text-right" scope="col"> altri trasporti </th>
+            <th class="text-right" scope="col"> pasti </th>
+            <th class="text-right" scope="col"> hotel </th>
+            <th class="text-right" scope="col"> rimb. forf. </th>
+            <th scope="col"> &nbsp; </th>
+          </tr>
+        </thead>
+        <tbody>
+          <wo:repeat list="$theRighe" item="$currentRiga">
+            <tr>
+              <td><wo:str value="$currentRiga.dataEvento|standardFormat" /></td>
+              <td><wo:str value="$currentRiga.theLuogo" /></td>
+              <td>
+                <wo:str value="$currentRiga.theCliente" />
+                - 
+                <wo:str value="$currentRiga.theMotivazione" />
+              </td>
+              <td class="text-right"><wo:str value="$currentRiga.theKM" numberformat="0" /></td>
+              <td class="text-right">
+                <wo:if condition="$currentRiga.thePedaggi">&euro;<wo:str value="$currentRiga.thePedaggi" formatter="$application.twoDecimals" /></wo:if>
+              </td>
+              <td class="text-right">
+                <wo:if condition="$currentRiga.theAltriTrasporti">&euro;<wo:str value="$currentRiga.theAltriTrasporti" formatter="$application.twoDecimals" /></wo:if>
+              </td>
+              <td class="text-right">
+                <wo:if condition="$currentRiga.thePedaggi">&euro;<wo:str value="$currentRiga.thePasti" formatter="$application.twoDecimals" /></wo:if>
+              </td>
+              <td class="text-right">
+                <wo:if condition="$currentRiga.thePasti">&gt;&euro;<wo:str value="$currentRiga.theHotel" formatter="$application.twoDecimals" /></wo:if>
+              </td>
+              <td class="text-right">
+                <wo:if condition="$currentRiga.flagRimborsoFortettario">&euro;<wo:str value="$currentRiga.theImportoForfait" formatter="$application.twoDecimals" /></wo:if>
+              </td>
+              <td class="text-right">
+                <wo:if condition="$currentRiga.theTotaleRimborso">&euro;<wo:str value="$currentRiga.theTotaleRimborso" formatter="$application.twoDecimals" /></wo:if>
+              </td>
+            </tr>
+          </wo:repeat>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="7" class="text-right">Totale:</td>
+            <td colspan="2" class="text-right">
+              <wo:str value="$theRighe.size" />&nbsp;&times;&nbsp;&euro;<wo:str value="$session.amministratore.rimborsoForfaittario" formatter="$application.twoDecimals" />
+            </td>
+            <td class="text-right">&euro;<wo:str value="$selectedRecord.theTotaleRimborsoPresentato" formatter="$application.twoDecimals" /></td>
+          </tr>
+        </tfoot>
+      </table>
+    </wo:if>
+  </div>
+</wo:PrintWrapper>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Rimborsi per trasferte anno <wo:str value="$dataFineAnno" /></title>
+    <style type="text/css">
+      @page {
+        size: A4;
+        margin:2cm 1cm;
+        @top {
+          content: flow(header);
+        }
+        @bottom {
+          content: flow(footer);
+        }
+      }
+    </style>
+  </head>
+  <body style="font-size: 10pt; font-family: Arial, Helvetica, sans-serif; line-height: 1.5">
+    <div style="display: flex; margin-top: 0cm; margin-bottom: 2cm">
+      <div style="margin-left: auto; width: auto; text-align: right">
+        <div style="font-weight: bold; font-size: 12pt"><wo:str value="$selectedRecord.theAmministratore.theNome" /> <wo:str value="$selectedRecord.theAmministratore.theCognome" /></div>
+        via Learco Guerra, 4<br />
+        46034 Borgo Virgilio MN<br />
+        348 3059100<br />
+        martino@xplants.it
+      </div>
+    </div>
+    <div style="margin-bottom: 0.5cm"><wo:str value="$dataFine" /></div>
+
+    <div style="margin-bottom: 0.5cm">
+      <strong>xPlants.it SRL</strong><br />
+      via Levata, 52<br />
+      46010 Curtatone (MN)<br />
+    </div>
+    <div style="font-size: 12pt; font-weight: bold; margin-bottom: 0.4cm">Oggetto: rimborsi per trasferte anno <wo:str value="$dataFineAnno" /></div>
+    <div
+      >Controllando la documentazione relativa alle mie richieste di rimborsi per trasferte effettuate dal
+      <wo:str value="$dataInizio" />
+      al
+      <wo:str value="$dataFine" />, ho verificato di aver indicato un numero di km inferiore a quelli effettivamente percorsi.</div
+    >
+    <div>
+      Chiedo pertanto che mi venga corrisposta la differenza come da prospetto che allego, pari in TOTALE per il periodo
+      <wo:str value="$dataInizio" />
+      -
+      <wo:str value="$dataFine" />
+      a EUR
+      <wo:str value="$selectedRecord.theTotaleRimborsoPresentato" formatter="$application.twoDecimals" />
+      di cui
+      <wo:str value="$selectedRecord.theTotaleImportoGiornateForfaitPresentato" formatter="$application.twoDecimals" />
+      &euro; di rimborso forfettario distribuiti in giornate mensili come segue:
+    </div>
+
+    <table style="width: 7cm; border-collapse: collapse; margin-top: 0.3cm; margin-bottom: 0.7cm; text-align: left; border: 1px solid black; padding: 0.1cm">
+      <thead>
+        <tr>
+          <th style="padding: 0.1cm; border-bottom: 1px solid black">Mese</th>
+          <th style="padding: 0.1cm; border-bottom: 1px solid black">EUR</th>
+          <th style="padding: 0.1cm; border-bottom: 1px solid black">Giornate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <wo:repeat list="$daysPerMonths" item="$currentDaysPerMonth">
+          <tr>
+            <td style="padding: 0.1cm; border-top: 1px solid #ddd"><wo:str value="$currentDaysPerMonthMeseLabel" /></td>
+            <td style="padding: 0.1cm; border-top: 1px solid #ddd"><wo:str value="$tempForfait" formatter="$application.twoDecimals" /></td>
+            <td style="padding: 0.1cm; border-top: 1px solid #ddd"><wo:str value="$currentDaysPerMonthGiorni" /></td>
+          </tr>
+        </wo:repeat>
+      </tbody>
+    </table>
+    <div>
+      Cordiali saluti,<br />
+      <br />
+      Martino Limido
+    </div>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+$body-bg: #fefefe;
+$font-size-base: .95rem;
+$brand-primary: #82ac28;
+$brand-primary-dark: darken($brand-primary,10%);
+$breadcrumb-bg:#f9f9f9;
+$zindex-navbar-fixed:1000;
+$theme-colors: ( primary: $brand-primary );
+@import "4.6.0/scss/bootstrap.scss";
+@import "subs/_component-variables";
+@import "subs/_component-chosen";
+@import "subs/_fa-svg-with-js.scss";
+@import "subs/_jquery-ui.scss";
+
+
+th{
+	text-align:left;
+}

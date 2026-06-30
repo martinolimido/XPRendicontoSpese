@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<graphs xmlns="http://cayenne.apache.org/schema/10/graph">
+	<graph type="ER" scale="1.0">
+		<entity name="OrarioLavoro" x="1330.81" y="456.76" width="91.0" height="98.0"/>
+		<entity name="Rendiconto" x="123.42" y="330.5" width="153.0" height="194.0"/>
+		<entity name="Amministratore" x="385.15" y="128.12" width="137.0" height="194.0"/>
+		<entity name="GiornataLavorativa" x="1210.23" y="747.85" width="131.0" height="130.0"/>
+		<entity name="RendicontoRiga" x="0.0" y="583.02" width="190.0" height="290.0"/>
+		<entity name="Automezzo" x="95.55" y="0.0" width="93.0" height="98.0"/>
+		<entity name="Destinazione" x="1067.0" y="549.5" width="98.0" height="146.0"/>
+	</graph>
+</graphs>

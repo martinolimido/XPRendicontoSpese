@@ -1,0 +1,39 @@
+<wo:Wrapper>
+  <div class="container-fluid">
+    <div class="row my-3">
+      <div class="col-sm-12">
+        <wo:form action="$saveChangesAction">
+          <div class="form-group">
+            <label>Lavoratore</label>
+            <wo:textfield value="$selectedRecord.theLavoratore" />
+          </div>
+          <div class="table-responsive">
+            <table class="table-sm table table-striped">
+              <thead>
+                <th width="40">Giorno</th>
+                <th width="40">Ore</th>
+                <th width="40">Ferie</th>
+                <th width="40">Permessi</th>
+              </thead>
+              <tbody>
+                <wo:repeat list="$theGiornateLavorative" item="$currentGiornata">
+                  <tr>
+                    <td class="text-right">
+                      <wo:str value="$currentGiornataData" />
+                    </td>
+                    <td><div class="input-group"><wo:textfield class="form-control-sm" data-ore-giornaliere="ore-lavorate" value="$currentGiornata.theOreLavorate" formatter="$application.oneDecimal" /><button class="btn btn-default"><span class="fa fa-check"></span></button></div></td>
+                    <td><div class="input-group"><wo:textfield class="form-control-sm" data-ore-giornaliere="ore-ferie" value="$currentGiornata.theOreFerie" formatter="$application.oneDecimal" /><button class="btn btn-default"><span class="fa fa-check"></span></button></div></td>
+                    <td><div class="input-group"><wo:textfield class="form-control-sm" data-ore-giornaliere="ore-permessi" value="$currentGiornata.theOrePermessi" formatter="$application.oneDecimal" /><button class="btn btn-default"><span class="fa fa-check"></span></button></div></td>
+                  </tr>
+                </wo:repeat>
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <wo:submit action="$saveChangesAction"><span class="fa fa-save"></span>
+              Registra</wo:submit>
+          </div>
+        </wo:form>
+      </div>
+    </div>
+  </div></wo:Wrapper>

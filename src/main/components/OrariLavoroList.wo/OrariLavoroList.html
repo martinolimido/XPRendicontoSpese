@@ -1,0 +1,49 @@
+<wo:Wrapper>
+  <div class="container-fluid">
+    <div class="row my-3">
+      <div class="col-sm-12">
+        <wo:form action="$searchAction" class="form-inline mt-2">
+          <wo:popUpButton list="$theYears" item="$currentInteger" selection="$qYear" noSelectionString="- anno -" />
+          <wo:submit class="btn-secondary mx-2" action="$searchAction">Ricerca</wo:submit>
+        </wo:form>
+        <wo:if condition="$displayGroup.displayedObjects.@count">
+          <table class="table table-striped table-sm">
+            <thead>
+              <tr>
+                <th scope="col">
+                  <small>&nbsp;</small>
+                </th>
+                <th scope="col">
+                  <small>Data da</small>
+                </th>
+                <th scope="col" colspan="2">
+                  <small>Data a</small>
+                </th>
+                <th scope="col" colspan="2">
+                  <small>Lavoratore</small>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <wo:repeat list="$displayGroup.displayedObjects" item="$currentRecord"><tr>
+                  <td>
+                    <wo:link class="btn btn-primary btn-sm" ?pk="$currentRecord.primaryKey" directActionName="editOrarioLavorativo" actionClass="Nav"><span class="fas fa-pencil"></span></wo:link>
+                  </td>
+                  <td> <wo:str value="$currentRecord.dataDa|standardFormat" /> </td>
+                  <td> <wo:str value="$currentRecord.dataA|standardFormat" /> </td>
+                  <td> <wo:str value="$currentRecord.theLavoratore" /> </td>
+                  <td>
+                    <wo:link class="btn btn-light btn-sm" ?pk="$currentRecord.primaryKey" directActionName="printOrario" actionClass="Nav"><span class="fas fa-print"></span></wo:link>
+                  </td>
+                </tr>
+              </wo:repeat>
+            </tbody>
+          </table></wo:if>
+        <div class="my-1">
+          <wo:link directActionName="addOrarioLavorativo" actionClass="Nav" class="btn btn-success"><span class="fas fa-plus"></span>
+            Nuovo orario</wo:link>
+        </div>
+      </div>
+    </div>
+  </div>
+</wo:Wrapper>

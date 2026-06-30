@@ -1,0 +1,206 @@
+
+@table-cell-padding:.1cm;
+@text-muted:#444;
+@line-height-computed:1.1;
+@line-height-base:1;
+@table-border-color:#ddd;
+@body-bg:#fff;
+@table-condensed-cell-padding:1mm 2mm;
+@table-ultra-condensed-cell-padding:.05cm .08cm;
+@table-bg-accent:#f9f9f9;
+@table-bg-hover:#ddd;
+
+//
+// Tables
+
+// --------------------------------------------------
+
+
+caption {
+  padding-top: @table-cell-padding;
+  padding-bottom: @table-cell-padding;
+  color: @text-muted;
+  text-align: left;
+}
+th {
+  text-align: left;
+}
+
+
+// Baseline styles
+
+.table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  // Cells
+  > thead,
+  > tbody,
+  > tfoot {
+    > tr {
+      > th,
+      > td {
+        padding: @table-cell-padding;
+        line-height: @line-height-base;
+        vertical-align: top;
+      }
+    }
+  }
+  // Bottom align for column headings
+  > thead > tr > th {
+    vertical-align: bottom;
+    border-bottom: .5pt solid @table-border-color;
+  }
+  > tfoot > tr > td {
+    vertical-align: top;
+    border-top: .5pt solid @table-border-color;
+  }
+  // Remove top border from thead by default
+  > caption + thead,
+  > colgroup + thead,
+  > thead:first-child {
+    > tr:first-child {
+      > th,
+      > td {
+        border-top: 0;
+      }
+    }
+  }
+  // Account for multiple tbody instances
+  > tbody + tbody {
+    border-top: .5pt solid @table-border-color;
+  }
+
+  // Nesting
+  .table {
+  }
+}
+
+
+// Condensed table w/ half padding
+
+.table-condensed {
+  > thead,
+  > tbody,
+  > tfoot {
+    > tr {
+      > th,
+      > td {
+        padding: @table-condensed-cell-padding;
+      }
+    }
+  }
+}
+
+.table-doc-rows {
+  > thead,
+  > tbody,
+  > tfoot {
+    > tr {
+      > td {
+        font-size:10pt;
+        line-height: normal;
+        border-bottom: 1px solid #ddd;
+        &.notes{}
+      }
+      &.tr-notes{
+        > td{
+          border-bottom: none;
+          page-break-after: avoid;
+        }
+      }
+    }
+  }
+}
+
+.table-ultra-condensed {
+  // Cells
+  > thead,
+  > tbody,
+  > tfoot {
+    > tr {
+      > th,
+      > td {
+        padding: @table-ultra-condensed-cell-padding;
+        line-height: 1;
+        vertical-align: middle;
+      }
+    }
+  }
+  // Bottom align for column headings
+  > thead > tr > th {
+    vertical-align: bottom;
+    border-bottom: .5pt solid @table-border-color;
+  }
+  // Remove top border from thead by default
+  > caption + thead,
+  > colgroup + thead,
+  > thead:first-child {
+    > tr:first-child {
+      > th,
+      > td {
+        padding: @table-ultra-condensed-cell-padding;
+        line-height: 1;
+        vertical-align: middle;
+      }
+    }
+  }
+}
+
+// Bordered version
+//
+// Add borders all around the table and between all the columns.
+
+.table-bordered {
+  border: 1px solid @table-border-color;
+  > thead,
+  > tbody,
+  > tfoot {
+    > tr {
+      > th,
+      > td {
+        border: 1px solid @table-border-color;
+      }
+    }
+  }
+  > thead > tr {
+    > th,
+    > td {
+      border-bottom-width: 2px;
+    }
+  }
+}
+
+
+// Zebra-striping
+//
+// Default zebra-stripe styles (alternating gray and transparent backgrounds)
+
+.table-striped {
+  > tbody > tr:nth-of-type(odd) {
+    background-color: @table-bg-accent;
+  }
+}
+
+
+
+// Table cell sizing
+//
+// Reset default table behavior
+
+table col[class*="col-"] {
+  position: static; // Prevent border hiding in Firefox and IE9-11 (see https://github.com/twbs/bootstrap/issues/11623)
+  float: none;
+  display: table-column;
+}
+table {
+  td,
+  th {
+    &[class*="col-"] {
+      position: static; // Prevent border hiding in Firefox and IE9-11 (see https://github.com/twbs/bootstrap/issues/11623)
+      float: none;
+      display: table-cell;
+    }
+  }
+}
+

@@ -1,0 +1,61 @@
+@import "_print-table.less";
+@import "_print-commons.less";
+
+@page { 
+	size: A4 portrait;
+	margin: 3cm 1cm 1cm 1cm;
+	@top { content: flow(header); }
+	@bottom {content: flow(footer); }
+}
+body{
+	font-size: 10pt;
+	margin:0;
+	padding: 0;
+	font-family: sans-serif;
+}
+
+#header,#footer{
+	width:100%;
+	position: relative;
+	margin:0;
+	padding: 0;
+	*{ 
+		margin:0;
+		padding: 0;
+	}
+
+	> section{
+		position: absolute;
+		left:0;
+		right: 0;
+	}
+}
+
+.content{
+	p{
+		margin:0;
+	}
+}
+#header{
+	flow: static(header);
+	> section{
+		top: .5cm;
+	}
+}
+#footer{
+	flow: static(footer);
+	> section{
+		bottom: .5cm;
+	}
+}
+.box{
+	padding: 2mm;
+	border: .5pt solid #666;
+}
+
+#header{
+	height: 2cm;
+}
+#footer{
+	height: 5cm;
+}

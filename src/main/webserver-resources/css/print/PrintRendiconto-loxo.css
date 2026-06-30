@@ -1,0 +1,230 @@
+caption {
+  padding-top: 0.1cm;
+  padding-bottom: 0.1cm;
+  color: #444;
+  text-align: left;
+}
+th {
+  text-align: left;
+}
+.table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+.table > thead > tr > th,
+.table > tbody > tr > th,
+.table > tfoot > tr > th,
+.table > thead > tr > td,
+.table > tbody > tr > td,
+.table > tfoot > tr > td {
+  padding: 0.1cm;
+  line-height: 1;
+  vertical-align: top;
+}
+.table > thead > tr > th {
+  vertical-align: bottom;
+  border-bottom: 0.5pt solid #ddd;
+}
+.table > tfoot > tr > td {
+  vertical-align: top;
+  border-top: 0.5pt solid #ddd;
+}
+.table > caption + thead > tr:first-child > th,
+.table > colgroup + thead > tr:first-child > th,
+.table > thead:first-child > tr:first-child > th,
+.table > caption + thead > tr:first-child > td,
+.table > colgroup + thead > tr:first-child > td,
+.table > thead:first-child > tr:first-child > td {
+  border-top: 0;
+}
+.table > tbody + tbody {
+  border-top: 0.5pt solid #ddd;
+}
+.table-condensed > thead > tr > th,
+.table-condensed > tbody > tr > th,
+.table-condensed > tfoot > tr > th,
+.table-condensed > thead > tr > td,
+.table-condensed > tbody > tr > td,
+.table-condensed > tfoot > tr > td {
+  padding: 1mm 2mm;
+}
+.table-doc-rows > thead > tr > td,
+.table-doc-rows > tbody > tr > td,
+.table-doc-rows > tfoot > tr > td {
+  font-size: 10pt;
+  line-height: normal;
+  border-bottom: 1px solid #ddd;
+}
+.table-doc-rows > thead > tr.tr-notes > td,
+.table-doc-rows > tbody > tr.tr-notes > td,
+.table-doc-rows > tfoot > tr.tr-notes > td {
+  border-bottom: none;
+  page-break-after: avoid;
+}
+.table-ultra-condensed > thead > tr > th,
+.table-ultra-condensed > tbody > tr > th,
+.table-ultra-condensed > tfoot > tr > th,
+.table-ultra-condensed > thead > tr > td,
+.table-ultra-condensed > tbody > tr > td,
+.table-ultra-condensed > tfoot > tr > td {
+  padding: 0.05cm 0.08cm;
+  line-height: 1;
+  vertical-align: middle;
+}
+.table-ultra-condensed > thead > tr > th {
+  vertical-align: bottom;
+  border-bottom: 0.5pt solid #ddd;
+}
+.table-ultra-condensed > caption + thead > tr:first-child > th,
+.table-ultra-condensed > colgroup + thead > tr:first-child > th,
+.table-ultra-condensed > thead:first-child > tr:first-child > th,
+.table-ultra-condensed > caption + thead > tr:first-child > td,
+.table-ultra-condensed > colgroup + thead > tr:first-child > td,
+.table-ultra-condensed > thead:first-child > tr:first-child > td {
+  padding: 0.05cm 0.08cm;
+  line-height: 1;
+  vertical-align: middle;
+}
+.table-bordered {
+  border: 1px solid #ddd;
+}
+.table-bordered > thead > tr > th,
+.table-bordered > tbody > tr > th,
+.table-bordered > tfoot > tr > th,
+.table-bordered > thead > tr > td,
+.table-bordered > tbody > tr > td,
+.table-bordered > tfoot > tr > td {
+  border: 1px solid #ddd;
+}
+.table-bordered > thead > tr > th,
+.table-bordered > thead > tr > td {
+  border-bottom-width: 2px;
+}
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #f9f9f9;
+}
+table col[class*="col-"] {
+  position: static;
+  float: none;
+  display: table-column;
+}
+table td[class*="col-"],
+table th[class*="col-"] {
+  position: static;
+  float: none;
+  display: table-cell;
+}
+* {
+  box-sizing: border-box;
+}
+img {
+  image-resolution: 300dpi;
+}
+.text-right {
+  text-align: right;
+}
+.text-center {
+  text-align: center;
+}
+.notes {
+  font-size: 7pt;
+}
+#header .page-number,
+#footer .page-number {
+  font-size: 6pt;
+  text-align: right;
+  content: "Pagina " counter(page) " di " counter(pages);
+}
+.bordered {
+  border: 0.5pt solid #ddd;
+}
+.page-info {
+  font-size: 6pt;
+}
+hr {
+  height: 0;
+  -webkit-box-sizing: content-box;
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  border: 0;
+  border-top: 0.5pt solid #ddd;
+}
+@page {
+  size: A4 landscape;
+  margin: 5cm 0.5cm 5cm 0.5cm;
+  @top {
+    content: flow(header);
+  }
+  @bottom {
+    content: flow(footer);
+  }
+}
+body {
+  font-size: 10pt;
+  margin: 0;
+  padding: 0;
+  font-family: sans-serif;
+}
+#header,
+#footer {
+  width: 100%;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+#header *,
+#footer * {
+  margin: 0;
+  padding: 0;
+}
+#header > section,
+#footer > section {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+#timbro-firma {
+  margin: 0 auto;
+  width: 5.53cm;
+  height: 2.72cm;
+  background-image: url(../../img/timbro-firma-loxo.png);
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+}
+#firma {
+  margin: 0 auto;
+  width: 4.8cm;
+  height: 1.7cm;
+  background-image: url(../../img/firma-loxo.png);
+  background-size: 100% auto;
+  background-repeat: no-repeat;
+}
+.content p {
+  margin: 0;
+}
+#header {
+  flow: static(header);
+}
+#header > section {
+  top: 0.5cm;
+}
+#footer {
+  flow: static(footer);
+}
+#footer > section {
+  bottom: 0.5cm;
+}
+.box {
+  padding: 2mm;
+  border: 0.5pt solid #666;
+}
+#header {
+  height: 5cm;
+}
+#footer {
+  height: 5cm;
+}
+/*# sourceMappingURL=PrintRendiconto.css.map */

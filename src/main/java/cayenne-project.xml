@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<domain xmlns="http://cayenne.apache.org/schema/10/domain"
+	 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	 xsi:schemaLocation="http://cayenne.apache.org/schema/10/domain https://cayenne.apache.org/schema/10/domain.xsd"
+	 project-version="10">
+	<map name="XPRS"/>
+	<node name="datanode"
+		 factory="org.apache.cayenne.configuration.server.XMLPoolingDataSourceFactory"
+		 schema-update-strategy="org.apache.cayenne.access.dbsync.SkipSchemaUpdateStrategy">
+		<map-ref name="XPRS"/>
+		<data-source>
+			<driver value="com.mysql.cj.jdbc.Driver"/>
+			<url value="jdbc:mysql://127.0.0.1/xprs?autoReconnect=true&amp;useUnicode=true&amp;characterEncoding=UTF8"/>
+			<connectionPool min="1" max="1"/>
+			<login userName="root" password="m194asto"/>
+		</data-source>
+	</node>
+	<xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="project.graph.xml"/>
+</domain>

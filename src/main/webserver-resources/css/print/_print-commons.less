@@ -1,0 +1,46 @@
+
+*{
+	box-sizing: border-box;
+}
+
+img{
+	image-resolution:300dpi;
+}
+
+.text-right{
+	text-align: right;
+}
+.text-center{
+	text-align: center;
+}
+.notes{
+	font-size: 7pt;
+}
+
+#header,#footer{
+	.page-number{
+		font-size: 6pt;
+		text-align: right;
+		content: "Pagina " counter(page) " di " counter(pages)
+	}
+}
+
+.bordered{
+	border:.5pt solid #ddd;
+}
+
+.page-info{
+	font-size: 6pt;
+
+}
+
+hr{
+	height: 0;
+	-webkit-box-sizing: content-box;
+	-moz-box-sizing: content-box;
+	box-sizing: content-box;
+	margin-top: 20px;
+	margin-bottom: 20px;
+	border: 0;
+	border-top: .5pt solid #ddd;
+}
